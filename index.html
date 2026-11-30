@@ -1,0 +1,263 @@
+<!-- test -->
+line2<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Elkebeer — Software Engineer</title>
+<meta name="description" content="Ahmed Elkebeer — software engineer in Alexandria building fast, full-stack e-commerce and brand websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, clean, a developer's studio sheet — few words, real work up front.
+   IDEA: a desk of open browser windows — each client site is a live tab you can open.
+   PICTURE: hero is a fanned stack of four browser windows, each drawn in its brand's own colours.
+   COLOUR and TYPE: white ground, near-black ink, one vermilion accent; Sora headings, Inter body.
+   LAYOUT: name across the top, window stack below as one wide composition, then work, stack, about, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0f11);--soft:light-dark(#f3f3f1,#17181b);--ink:light-dark(#111214,#f2f2f0);
+--mute:light-dark(#5d6168,#a3a7ad);--line:light-dark(#e3e3df,#2a2c30);--acc:#ff4d2e;--card:light-dark(#fff,#15161a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 18px Sora,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 13px Sora;font-style:normal}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
+.links a:hover{color:var(--ink);background:var(--soft)}
+.links a.cta{color:#fff;background:var(--acc)}
+/* hero */
+.hero{padding-bottom:0}
+.hero h1{font-size:clamp(44px,8vw,96px);letter-spacing:-.03em}
+.hero h1 span{display:block;color:var(--mute);font-weight:500;font-size:.5em;letter-spacing:-.01em;margin-top:14px}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.intro p{font-size:17px;color:var(--mute);max-width:56ch;margin:0 0 20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--ink)}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}.btn{transition:transform .2s}
+.btn:focus-visible,.links a:focus-visible,.proj a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:22px}
+.status b{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgb(34 197 94/.18)}
+/* desk of windows */
+.desk{position:relative;height:clamp(300px,42vw,520px);margin-top:clamp(40px,6vw,72px);background:var(--soft);border-radius:28px 28px 0 0;overflow:hidden}
+.desk .win{position:absolute;width:clamp(240px,36%,440px);aspect-ratio:4/3;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.desk .win:nth-child(1){left:4%;top:16%;transform:rotate(-5deg)}
+.desk .win:nth-child(2){left:24%;top:7%;transform:rotate(-1.5deg);z-index:2}
+.desk .win:nth-child(3){left:44%;top:12%;transform:rotate(2deg);z-index:3}
+.desk .win:nth-child(4){left:62%;top:20%;transform:rotate(5deg);z-index:1}
+.desk:hover .win:nth-child(1){transform:rotate(-7deg) translateX(-12px)}
+.desk:hover .win:nth-child(4){transform:rotate(7deg) translateX(12px)}
+@media(prefers-reduced-motion:reduce){.desk .win,.btn{transition:none}}
+/* browser window */
+.win{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgb(0 0 0/.35),0 0 0 1px rgb(0 0 0/.08);display:flex;flex-direction:column}
+.bar{height:26px;flex:none;background:#ececea;display:flex;align-items:center;gap:6px;padding:0 10px}
+.bar i{width:8px;height:8px;border-radius:50%;background:#d0d0cc}
+.bar i:first-child{background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar u{flex:1;margin-left:8px;height:14px;border-radius:5px;background:#fff;text-decoration:none;font:500 9px/14px Inter;color:#777;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{flex:1;position:relative;overflow:hidden;container-type:inline-size}
+.site>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+/* 224 */
+.s224{background:#0c0c0c;color:#fff;display:grid;grid-template-rows:auto 1fr auto}
+.s224 .tn{display:flex;justify-content:space-between;padding:4cqw 5cqw;font:700 3.4cqw Sora;letter-spacing:.06em}
+.s224 .big{font:700 30cqw/1 Sora;letter-spacing:-.06em;padding:0 4cqw;align-self:center}
+.s224 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;padding:3cqw 5cqw 5cqw}
+.s224 .row b{aspect-ratio:3/4;border-radius:1.5cqw;background:linear-gradient(160deg,#2a2a2a,#151515);position:relative}
+.s224 .row b::after{content:"";position:absolute;inset:22% 24% 20%;border-radius:30% 30% 10% 10%;background:var(--c,#333)}
+/* noire */
+.snoire{background:linear-gradient(180deg,#fbfaf8,#f0ede8);color:#1b1b1b;text-align:center;display:grid;grid-template-rows:auto 1fr;padding-top:3cqw}
+.snoire .nm{font:500 7cqw 'Playfair Display',serif;letter-spacing:.3em}
+.snoire .tag{font:italic 500 3.4cqw 'Playfair Display',serif;color:#8a837a;margin-top:1cqw}
+.bottles{display:flex;justify-content:center;align-items:flex-end;gap:5cqw;padding-bottom:7cqw}
+.bt{width:14cqw;position:relative;border-radius:2cqw 2cqw 3cqw 3cqw;background:linear-gradient(90deg,rgb(255 255 255/.7),rgb(255 255 255/.2) 40%,rgb(0 0 0/.06));box-shadow:inset 0 0 0 .4cqw rgb(0 0 0/.08),0 3cqw 4cqw -2cqw rgb(0 0 0/.25)}
+.bt::before{content:"";position:absolute;left:30%;right:30%;top:-7cqw;height:7cqw;border-radius:1cqw 1cqw 0 0;background:#1b1b1b}
+.bt::after{content:"";position:absolute;left:22%;right:22%;top:40%;height:14%;background:#1b1b1b;opacity:.85}
+/* dans la */
+.sdans{background:#fff5f8;color:#3a1d28}
+.sdans .tn{text-align:center;font:600 5.5cqw 'Playfair Display',serif;font-style:italic;padding:3cqw 0;color:#c2416c}
+.sdans .ban{margin:0 4cqw;height:30cqw;border-radius:2cqw;background:linear-gradient(120deg,#f9c6d6,#f48fb1);position:relative;overflow:hidden}
+.sdans .ban::before{content:"";position:absolute;right:10%;bottom:-6cqw;width:30cqw;height:26cqw;border-radius:4cqw 4cqw 3cqw 3cqw;background:#fff;box-shadow:0 2cqw 4cqw rgb(0 0 0/.12)}
+.sdans .ban::after{content:"";position:absolute;right:calc(10% + 8cqw);bottom:18cqw;width:14cqw;height:10cqw;border:1.6cqw solid #fff;border-bottom:0;border-radius:8cqw 8cqw 0 0}
+.sdans .ban span{position:absolute;left:5cqw;top:8cqw;font:700 5cqw/1.1 Sora;color:#fff}
+.sdans .row{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5cqw;padding:4cqw}
+.sdans .row b{aspect-ratio:1;border-radius:2cqw;background:#fde3ec}
+/* elite estate */
+.selite{background:#14312b;color:#f3efe6;display:grid;grid-template-rows:auto 1fr}
+.selite .tn{display:flex;justify-content:space-between;align-items:center;padding:4cqw 5cqw;font:600 3.8cqw Sora;letter-spacing:.04em}
+.selite .tn em{font-style:normal;font-size:3cqw;background:#c9a96e;color:#14312b;padding:1cqw 2.5cqw;border-radius:5cqw}
+.selite .sky{position:relative;margin:0 5cqw 5cqw;border-radius:2cqw;background:linear-gradient(180deg,#2f5a4f,#1d4038);overflow:hidden}
+.selite .sky h4{margin:0;padding:5cqw;font:600 6cqw/1.1 Sora;max-width:70%}
+.towers{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:2cqw;padding:0 5cqw}
+.towers b{flex:1;background:linear-gradient(90deg,#e9e2d3,#cfc5b0);border-radius:.8cqw .8cqw 0 0;background-image:repeating-linear-gradient(0deg,transparent 0 3cqw,rgb(20 49 43/.25) 3cqw 3.6cqw),linear-gradient(90deg,#e9e2d3,#cfc5b0)}
+/* dental dashboard */
+.sdent{background:#f4f8fb;color:#12324a;display:grid;grid-template-columns:22cqw 1fr}
+.sdent .side{background:#0f4c75;padding:4cqw 3cqw;display:grid;align-content:start;gap:2.4cqw}
+.sdent .side b{height:2.6cqw;border-radius:1cqw;background:rgb(255 255 255/.25)}
+.sdent .side b:first-child{height:4cqw;background:#fff;margin-bottom:2cqw}
+.sdent .side b:nth-child(2){background:#5fd3c6}
+.sdent .main{padding:4cqw;display:grid;grid-template-rows:auto auto 1fr;gap:3cqw}
+.sdent .main h4{margin:0;font:600 4.2cqw Sora}
+.sdent .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}
+.sdent .kpis span{background:#fff;border-radius:1.6cqw;padding:2.4cqw;font:700 4.6cqw Sora;box-shadow:0 .5cqw 1.5cqw rgb(15 76 117/.08)}
+.sdent .kpis span i{display:block;font:500 2.2cqw Inter;font-style:normal;color:#6b8296}
+.sdent .chart{background:#fff;border-radius:1.6cqw;display:flex;align-items:flex-end;gap:2cqw;padding:3cqw}
+.sdent .chart b{flex:1;border-radius:.8cqw .8cqw 0 0;background:#5fd3c6}
+.sdent .chart b:nth-child(odd){background:#0f4c75}
+/* work */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,56px)}
+.head h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.02em}
+.head p{color:var(--mute);max-width:44ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.proj .shot{background:var(--soft);padding:clamp(18px,3vw,32px) clamp(18px,3vw,32px) 0}
+.proj .shot .win{aspect-ratio:16/10;border-radius:12px 12px 0 0;box-shadow:0 20px 40px -24px rgb(0 0 0/.4),0 0 0 1px rgb(0 0 0/.07)}
+.proj .body{padding:24px clamp(20px,2.6vw,30px) 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj .kind{font-size:14px;color:var(--acc);font-weight:600}
+.proj h3{font-size:26px}
+.proj p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 0}
+.tags li{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.proj .go{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.proj .go a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc)}
+.proj .go span{font-size:14px;color:var(--mute)}
+/* stack */
+.stackband{background:var(--soft)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.sk h3{font-size:18px;margin-bottom:12px}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--mute);font-size:15px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.about h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.02em}
+.about p{font-size:17px;color:var(--mute);margin:0 0 16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:28px}
+.facts div{background:var(--bg);padding:18px 20px}
+.facts b{display:block;font:600 17px Sora}
+.facts span{font-size:14px;color:var(--mute)}
+/* contact */
+.contact{background:#111214;color:#f2f2f0;text-align:center}
+.contact h2{font-size:clamp(40px,7vw,84px);letter-spacing:-.03em}
+.contact h2 em{font-style:normal;color:var(--acc)}
+.contact p{color:#a3a7ad;max-width:52ch;margin:20px auto 36px;font-size:17px}
+.clist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:920px;margin:0 auto}
+.clist a{display:flex;flex-direction:column;gap:4px;padding:22px;border-radius:18px;border:1px solid #2a2c30;text-decoration:none;text-align:left;transition:border-color .2s}
+.clist a:hover{border-color:var(--acc)}
+.clist small{color:#a3a7ad;font-size:14px}
+.clist b{font-weight:600;overflow-wrap:anywhere}
+footer{background:#111214;color:#7d8187;border-top:1px solid #2a2c30;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px max(5vw,16px)}
+@media(max-width:960px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.clist{grid-template-columns:1fr}}
+@media(max-width:820px){.intro,.about,.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .links a:not(.cta){display:none}
+ .desk .win{width:62%}
+ .desk .win:nth-child(1){left:-6%;top:22%}.desk .win:nth-child(2){left:14%;top:8%}
+ .desk .win:nth-child(3){left:36%;top:18%}.desk .win:nth-child(4){left:52%;top:30%}
+ .skills,.facts{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>AE</i>Ahmed Elkebeer</a>
+  <div class="links"><a href="#work">Work</a><a href="#stack">Stack</a><a href="#about">About</a><a class="cta" href="#contact">Hire me</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="status"><b></b>Available for freelance projects and remote roles</div>
+  <h1>Ahmed Elkebeer<span>Software Engineer — I build websites that sell.</span></h1>
+  <div class="intro" style="margin-top:32px">
+    <p>I design and build fast, full-stack websites for brands — from storefronts with carts, checkout and payments to admin dashboards that owners can run themselves. Based in Alexandria, Egypt, working with clients anywhere.</p>
+    <div class="btns" style="justify-content:flex-end"><a class="btn fill" href="#work">See my work ↓</a><a class="btn" href="#contact">Start a project</a></div>
+  </div>
+  <div class="desk" id="desk" aria-hidden="true"></div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="head"><h2>Websites I've built</h2><p>Every project below was designed and coded by me, end to end — design, frontend, checkout logic and deployment.</p></div>
+  <div class="grid" id="projects"></div>
+</div></section>
+
+<section class="band stackband" id="stack"><div class="wrap">
+  <div class="head"><h2>What I work with</h2><p>A modern JavaScript stack, chosen to ship quickly and stay easy for clients to manage.</p></div>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <h2>Engineer by training, builder by habit.</h2>
+  <div>
+    <p>I'm a software engineer studying Artificial Intelligence at the Arab Academy for Science, Technology &amp; Maritime Transport (AAST), graduating in 2027.</p>
+    <p>Alongside my studies I work as a freelance web developer, building online stores and brand websites in code — no templates, no page builders. I care about clean design, fast pages and a checkout that just works for the customer on their phone.</p>
+    <div class="facts">
+      <div><b>Alexandria, Egypt</b><span>Remote worldwide</span></div>
+      <div><b>AAST — College of AI</b><span>Class of 2027</span></div>
+      <div><b>4 projects live</b><span>Fashion, beauty, healthcare</span></div>
+      <div><b>English</b><span>Arabic native</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build your <em>website.</em></h2>
+  <p>Tell me about your brand and what you need — a store, a landing page or a full platform. I usually reply the same day.</p>
+  <div class="clist">
+    <a href="mailto:ahmedelkebeer717@gmail.com"><small>Email</small><b>ahmedelkebeer717@gmail.com</b></a>
+    <a href="https://wa.me/201001003460" target="_blank" rel="noopener"><small>WhatsApp / Phone</small><b>+20 100 100 3460</b></a>
+    <a href="https://github.com/ahmed77kook" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/ahmed77kook</b></a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Ahmed Elkebeer</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+const B=(p)=>`<div class="win"><div class="bar"><i></i><i></i><i></i><u>${p.url}</u></div><div class="site ${p.img?'':p.cls}">${p.img?`<img src="${p.img}" alt="${p.name} website screenshot" loading="lazy">`:mocks[p.cls]}</div></div>`;
+const mocks={
+ s224:`<div class="tn"><span>TWO TWENTY FOUR</span><span>CART (0)</span></div><div class="big">224</div><div class="row"><b style="--c:#1d1d1d"></b><b style="--c:#f2f2f2"></b><b style="--c:#a9c7e2"></b><b style="--c:#f3b6c8"></b></div>`,
+ snoire:`<div><div class="nm">NOIRE</div><div class="tag">perfume</div></div><div class="bottles"><span class="bt" style="height:24cqw"></span><span class="bt" style="height:30cqw;width:17cqw"></span><span class="bt" style="height:20cqw"></span></div>`,
+ sdans:`<div class="tn">Dans La</div><div class="ban"><span>New<br>collection</span></div><div class="row"><b></b><b></b><b></b><b></b></div>`,
+ sdent:`<div class="side"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="main"><h4>Today at the clinic</h4><div class="kpis"><span>18<i>Appointments</i></span><span>6<i>New patients</i></span><span>12<i>Treatments</i></span></div><div class="chart"><b style="height:40%"></b><b style="height:65%"></b><b style="height:50%"></b><b style="height:85%"></b><b style="height:60%"></b><b style="height:75%"></b><b style="height:45%"></b></div></div>`,
+ selite:`<div class="tn"><span>ELITE ESTATE</span><em>Book a viewing</em></div><div class="sky"><h4>Find your next home.</h4><div class="towers"><b style="height:46%"></b><b style="height:70%"></b><b style="height:56%"></b><b style="height:84%"></b><b style="height:40%"></b></div></div>`
+};
+const projects=[
+ {name:"Two Twenty Four (224)",kind:"Streetwear e-commerce store",cls:"s224",img:"https://syntax-portfolio-beige.vercel.app/projects/website-2.png",url:"rough-limit-41e2.elkebeermedia29.workers.dev",link:"https://rough-limit-41e2.elkebeermedia29.workers.dev/",
+  text:"Full online store for an Egyptian streetwear brand — hoodies, zip-ups, sweatpants and trucker caps. Product pages with size and colour options, a working cart, free-shipping threshold and order flow through the site.",
+  tags:["E-commerce","Cart & checkout","Product variants","Responsive"]},
+ {name:"Noire Perfume",kind:"Fragrance store",cls:"snoire",img:"https://syntax-portfolio-beige.vercel.app/projects/website-1.png",url:"billowing-grass-0470.elkebeermedia29.workers.dev",link:"https://billowing-grass-0470.elkebeermedia29.workers.dev/",
+  text:"A soft, minimal perfume shop with men, women and unisex collections, each scent in 30, 50 and 100 ml at its own price. Cash-on-delivery checkout, plus the brand's logo, slogan and product visuals designed from scratch.",
+  tags:["E-commerce","Branding","Size pricing","Cash on delivery"]},
+ {name:"Dans La",kind:"Full-stack bag boutique",cls:"sdans",url:"dans-la-shop.vercel.app",link:"https://dans-la-shop.vercel.app/",
+  text:"A full-stack store for a bag brand in pink and white: Next.js frontend, Postgres database, cart and checkout with cash on delivery or card payment through Paymob, and an admin dashboard for managing products and orders.",
+  tags:["Next.js","Postgres (Neon)","Paymob payments","Admin dashboard","Vercel"]},
+ {name:"Dental Clinic Dashboard",kind:"Clinic management web app · demo",cls:"sdent",img:"https://syntax-portfolio-beige.vercel.app/projects/website-3.png",url:"clicic-dashboard.vercel.app",link:"https://clicic-dashboard.vercel.app/login",
+  text:"A demo management system for a dental clinic, built with React and Vite: staff login, an overview dashboard, appointments, patient records, treatments, billing and an online booking page for patients.",
+  tags:["React","Vite","Dashboard UI","Appointments & billing","Vercel"]}
+];
+document.getElementById('desk').innerHTML=projects.filter(p=>p.link).slice(0,4).map(B).join('');
+document.getElementById('projects').innerHTML=projects.map(p=>`
+ <article class="proj">
+  <div class="shot">${B(p)}</div>
+  <div class="body">
+   <div class="kind">${p.kind}</div><h3>${p.name}</h3><p>${p.text}</p>
+   <ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>
+   <div class="go">${p.link?`<a href="${p.link}" target="_blank" rel="noopener">Visit live site ↗</a>`:`<span>Live link available on request</span>`}</div>
+  </div>
+ </article>`).join('');
+const skills=[
+ ["Frontend",["Next.js","React + Vite","TypeScript","HTML / CSS / JavaScript","Tailwind CSS"]],
+ ["Backend & data",["Node.js","API routes","PostgreSQL (Neon)","Auth & admin panels"]],
+ ["E-commerce",["Carts & checkout","Paymob card payments","Cash-on-delivery flows","Shipping rules"]],
+ ["Ship & design",["Vercel","Cloudflare Workers","Git & GitHub","UI design & branding"]]
+];
+document.getElementById('skills').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
