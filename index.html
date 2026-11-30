@@ -198,7 +198,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="facts">
       <div><b>Alexandria, Egypt</b><span>Remote worldwide</span></div>
       <div><b>AAST — College of AI</b><span>Class of 2027</span></div>
-      <div><b>4 projects live</b><span>Fashion, beauty, healthcare</span></div>
+      <div><b>5 projects live</b><span>Fashion, beauty, real estate, healthcare</span></div>
       <div><b>English</b><span>Arabic native</span></div>
     </div>
   </div>
@@ -223,7 +223,7 @@ const mocks={
  snoire:`<div><div class="nm">NOIRE</div><div class="tag">perfume</div></div><div class="bottles"><span class="bt" style="height:24cqw"></span><span class="bt" style="height:30cqw;width:17cqw"></span><span class="bt" style="height:20cqw"></span></div>`,
  sdans:`<div class="tn">Dans La</div><div class="ban"><span>New<br>collection</span></div><div class="row"><b></b><b></b><b></b><b></b></div>`,
  sdent:`<div class="side"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="main"><h4>Today at the clinic</h4><div class="kpis"><span>18<i>Appointments</i></span><span>6<i>New patients</i></span><span>12<i>Treatments</i></span></div><div class="chart"><b style="height:40%"></b><b style="height:65%"></b><b style="height:50%"></b><b style="height:85%"></b><b style="height:60%"></b><b style="height:75%"></b><b style="height:45%"></b></div></div>`,
- selite:`<div class="tn"><span>ELITE ESTATE</span><em>Book a viewing</em></div><div class="sky"><h4>Find your next home.</h4><div class="towers"><b style="height:46%"></b><b style="height:70%"></b><b style="height:56%"></b><b style="height:84%"></b><b style="height:40%"></b></div></div>`
+ selite:`<div class="tn"><span>ÉLITE ESTATES</span><em>Enquire</em></div><div class="sky"><h4>Find your next home.</h4><div class="towers"><b style="height:46%"></b><b style="height:70%"></b><b style="height:56%"></b><b style="height:84%"></b><b style="height:40%"></b></div></div>`
 };
 const projects=[
  {name:"Two Twenty Four (224)",kind:"Streetwear e-commerce store",cls:"s224",img:"https://syntax-portfolio-beige.vercel.app/projects/website-2.png",url:"rough-limit-41e2.elkebeermedia29.workers.dev",link:"https://rough-limit-41e2.elkebeermedia29.workers.dev/",
@@ -232,14 +232,17 @@ const projects=[
  {name:"Noire Perfume",kind:"Fragrance store",cls:"snoire",img:"https://syntax-portfolio-beige.vercel.app/projects/website-1.png",url:"billowing-grass-0470.elkebeermedia29.workers.dev",link:"https://billowing-grass-0470.elkebeermedia29.workers.dev/",
   text:"A soft, minimal perfume shop with men, women and unisex collections, each scent in 30, 50 and 100 ml at its own price. Cash-on-delivery checkout, plus the brand's logo, slogan and product visuals designed from scratch.",
   tags:["E-commerce","Branding","Size pricing","Cash on delivery"]},
- {name:"Dans La",kind:"Full-stack bag boutique",cls:"sdans",url:"dans-la-shop.vercel.app",link:"https://dans-la-shop.vercel.app/",
+ {name:"Dans La",kind:"Full-stack bag boutique",cls:"sdans",img:"https://syntax-portfolio-beige.vercel.app/projects/website-4.png",url:"dans-la-shop.vercel.app",link:"https://dans-la-shop.vercel.app/",
   text:"A full-stack store for a bag brand in pink and white: Next.js frontend, Postgres database, cart and checkout with cash on delivery or card payment through Paymob, and an admin dashboard for managing products and orders.",
   tags:["Next.js","Postgres (Neon)","Paymob payments","Admin dashboard","Vercel"]},
+ {name:"Élite Estates",kind:"Luxury real estate website",cls:"selite",url:"elite-estates-psi.vercel.app",link:"https://elite-estates-psi.vercel.app/",
+  text:"A private real estate advisory website for villas, penthouses and coastal homes. Editorial, high-end design with a full navigation (buy, rent, developments, services), a property search by location, type, buy or rent and bedrooms, and enquiry and consultation calls to action.",
+  tags:["Next.js","Property search","Luxury UI","Responsive","Vercel"]},
  {name:"Dental Clinic Dashboard",kind:"Clinic management web app · demo",cls:"sdent",img:"https://syntax-portfolio-beige.vercel.app/projects/website-3.png",url:"clicic-dashboard.vercel.app",link:"https://clicic-dashboard.vercel.app/login",
   text:"A demo management system for a dental clinic, built with React and Vite: staff login, an overview dashboard, appointments, patient records, treatments, billing and an online booking page for patients.",
   tags:["React","Vite","Dashboard UI","Appointments & billing","Vercel"]}
 ];
-document.getElementById('desk').innerHTML=projects.filter(p=>p.link).slice(0,4).map(B).join('');
+document.getElementById('desk').innerHTML=projects.filter(p=>p.link).filter(p=>p.cls!=="sdent").slice(0,4).map(B).join('');
 document.getElementById('projects').innerHTML=projects.map(p=>`
  <article class="proj">
   <div class="shot">${B(p)}</div>
