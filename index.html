@@ -181,7 +181,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </div></header>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="head"><h2>Websites I've built</h2><p>Every project below was designed and coded by me, end to end — design, frontend, checkout logic and deployment.</p></div>
+  <div class="head"><h2>Websites &amp; apps I've built</h2><p>Every project below was designed and coded by me, end to end — design, frontend, backend logic and deployment.</p></div>
   <div class="grid" id="projects"></div>
 </div></section>
 
@@ -198,7 +198,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="facts">
       <div><b>Alexandria, Egypt</b><span>Remote worldwide</span></div>
       <div><b>AAST — College of AI</b><span>Class of 2027</span></div>
-      <div><b>5 projects live</b><span>Fashion, beauty, real estate, healthcare</span></div>
+      <div><b>6 projects live</b><span>Fashion, beauty, real estate, healthcare, mobile</span></div>
       <div><b>English</b><span>Arabic native</span></div>
     </div>
   </div>
@@ -235,6 +235,9 @@ const projects=[
  {name:"Dans La",kind:"Full-stack bag boutique",cls:"sdans",img:"https://syntax-portfolio-beige.vercel.app/projects/website-4.png",url:"dans-la-shop.vercel.app",link:"https://dans-la-shop.vercel.app/",
   text:"A full-stack store for a bag brand in pink and white: Next.js frontend, Postgres database, cart and checkout with cash on delivery or card payment through Paymob, and an admin dashboard for managing products and orders.",
   tags:["Next.js","Postgres (Neon)","Paymob payments","Admin dashboard","Vercel"]},
+ {name:"Khatm – ختم",kind:"Mobile app · loyalty cards",cls:"skhatm",img:"https://syntax-portfolio-beige.vercel.app/projects/website-5.png",url:"khatm-demo.vercel.app",link:"https://khatm-demo.vercel.app/",cta:"Try the live demo ↗",code:"https://github.com/ahmed77kook/khatm",
+  text:"A bilingual (Arabic / English) mobile app that replaces paper stamp cards. Customers keep all their loyalty cards in one place and show a QR code at the counter; the cashier scans it to add a stamp or redeem a reward, and the shop owner gets a dashboard of returning customers and can send them offers. Built with React Native and Expo, with a Supabase (Postgres) backend where stamps are validated on the server.",
+  tags:["React Native","Expo","TypeScript","QR scanning","Supabase","Arabic RTL"]},
  {name:"Élite Estates",kind:"Luxury real estate website",cls:"selite",url:"elite-estates-psi.vercel.app",link:"https://elite-estates-psi.vercel.app/",
   text:"A private real estate advisory website for villas, penthouses and coastal homes. Editorial, high-end design with a full navigation (buy, rent, developments, services), a property search by location, type, buy or rent and bedrooms, and enquiry and consultation calls to action.",
   tags:["Next.js","Property search","Luxury UI","Responsive","Vercel"]},
@@ -242,19 +245,19 @@ const projects=[
   text:"A demo management system for a dental clinic, built with React and Vite: staff login, an overview dashboard, appointments, patient records, treatments, billing and an online booking page for patients.",
   tags:["React","Vite","Dashboard UI","Appointments & billing","Vercel"]}
 ];
-document.getElementById('desk').innerHTML=projects.filter(p=>p.link).filter(p=>p.cls!=="sdent").slice(0,4).map(B).join('');
+document.getElementById('desk').innerHTML=projects.filter(p=>p.link).filter(p=>p.cls!=="sdent"&&p.cls!=="skhatm").slice(0,4).map(B).join('');
 document.getElementById('projects').innerHTML=projects.map(p=>`
  <article class="proj">
   <div class="shot">${B(p)}</div>
   <div class="body">
    <div class="kind">${p.kind}</div><h3>${p.name}</h3><p>${p.text}</p>
    <ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>
-   <div class="go">${p.link?`<a href="${p.link}" target="_blank" rel="noopener">Visit live site ↗</a>`:`<span>Live link available on request</span>`}</div>
+   <div class="go">${p.link?`<a href="${p.link}" target="_blank" rel="noopener">${p.cta||'Visit live site ↗'}</a>`:`<span>Live link available on request</span>`}${p.code?` <a href="${p.code}" target="_blank" rel="noopener" style="margin-inline-start:18px">Code on GitHub ↗</a>`:''}</div>
   </div>
  </article>`).join('');
 const skills=[
- ["Frontend",["Next.js","React + Vite","TypeScript","HTML / CSS / JavaScript","Tailwind CSS"]],
- ["Backend & data",["Node.js","API routes","PostgreSQL (Neon)","Auth & admin panels"]],
+ ["Frontend & mobile",["Next.js","React + Vite","React Native + Expo","TypeScript","HTML / CSS / JavaScript","Tailwind CSS"]],
+ ["Backend & data",["Node.js","API routes","PostgreSQL (Neon)","Supabase","Auth & admin panels"]],
  ["E-commerce",["Carts & checkout","Paymob card payments","Cash-on-delivery flows","Shipping rules"]],
  ["Ship & design",["Vercel","Cloudflare Workers","Git & GitHub","UI design & branding"]]
 ];
