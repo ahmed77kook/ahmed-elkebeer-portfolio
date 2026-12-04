@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1400">
+<title>Tikka – Behance boards</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/latin-700.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+:root{
+  --green:#21386A; --green2:#6985AC; --cream:#EFFABE; --card:#FFFFFF;
+  --amber:#A1D686; --ink:#16264A; --muted:#5B6B86; --line:#D6E6B0; --danger:#C0392B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Cairo',system-ui,sans-serif;background:#E2EDBE;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px;overflow:hidden}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.seg{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--green);color:#fff}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;width:100%}
+.phone{width:375px;height:780px;background:#111;border-radius:52px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25);transform-origin:center center;flex:none}
+.screen{position:relative;width:100%;height:100%;background:var(--cream);border-radius:41px;overflow:hidden;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:#111;border-radius:20px;z-index:20}
+.status{height:48px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:13px;font-weight:700;direction:ltr}
+.body{flex:1;overflow-y:auto;padding:8px 18px 18px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.tabs{flex:none;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:8px 6px 22px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;border:0;background:none;font-family:inherit}
+.tab .ic{font-size:20px;filter:grayscale(1);opacity:.6}
+.tab.on{color:var(--green)} .tab.on .ic{filter:none;opacity:1}
+h1{font-size:24px;font-weight:700;line-height:1.3}
+h2{font-size:17px;font-weight:700;margin:18px 0 10px}
+.sub{color:var(--muted);font-size:13px}
+.btn{width:100%;border:0;border-radius:16px;padding:14px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:var(--green);color:#fff;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.amber{background:var(--amber);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;outline:none}
+.input:focus{border-color:var(--green)}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.card{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);border:1px solid var(--line)}
+.loyalty{border-radius:22px;padding:16px;color:#fff;cursor:pointer;margin-bottom:12px;position:relative;overflow:hidden;transition:transform .15s}
+.loyalty:active{transform:scale(.98)}
+.loyalty::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08);top:-60px;inset-inline-end:-40px}
+.logo{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.dots{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+.dot.f{background:#fff;border-color:#fff}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.25);margin-top:12px;overflow:hidden}
+.bar>i{display:block;height:100%;background:#fff;border-radius:9px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2)}
+.pill.ready{background:var(--amber);color:var(--ink)}
+.stampgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;background:#fff}
+.stamp.f{border:0;color:#fff;font-size:20px}
+.stamp.gift{border-color:var(--amber);background:#F2FAE6}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.shop{display:flex;gap:12px;align-items:center;padding:12px;background:#fff;border-radius:18px;border:1px solid var(--line);margin-bottom:10px}
+.shop .logo{background:var(--cream)}
+.qrbox{background:#fff;border-radius:28px;padding:22px;margin:16px auto;width:270px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(33,56,106,.12)}
+.qrbox img{width:200px;height:200px;image-rendering:pixelated}
+.otp{display:flex;gap:10px;justify-content:center;direction:ltr}
+.otp input{width:52px;height:60px;text-align:center;font-size:24px;font-weight:700;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;outline:none}
+.otp input:focus{border-color:var(--green)}
+.role{display:flex;gap:12px;align-items:center;padding:16px;border:2px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;margin-bottom:12px}
+.role.on{border-color:var(--green);background:#E9F5DD}
+.role .logo{background:var(--cream)}
+.hero{background:var(--green);color:#fff;border-radius:0 0 32px 32px;margin:-8px -18px 0;padding:30px 24px 34px;text-align:center}
+.brand{font-size:44px;font-weight:700;letter-spacing:.5px}
+.brand span{color:var(--amber)}
+.cam{position:relative;height:330px;border-radius:24px;background:radial-gradient(circle at 50% 40%,#3a3a35,#151513);overflow:hidden;display:flex;align-items:center;justify-content:center;margin-top:10px}
+.frame{width:200px;height:200px;position:relative}
+.frame i{position:absolute;width:36px;height:36px;border:4px solid var(--amber)}
+.frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 14px}
+.frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.scanline{position:absolute;left:8px;right:8px;height:3px;background:var(--amber);box-shadow:0 0 12px var(--amber);animation:scan 2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:10px}50%{top:186px}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat .n{font-size:26px;font-weight:700;color:var(--green)}
+.stat .l{font-size:12px;color:var(--muted);font-weight:700}
+.stat .d{font-size:11px;font-weight:700;color:#3F8A2A}
+.act{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.act:last-child{border-bottom:0}
+.av{width:34px;height:34px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--green);flex:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:30;display:flex;align-items:flex-end;animation:fade .2s}
+.sheet{background:var(--cream);width:100%;border-radius:28px 28px 0 0;padding:10px 20px 30px;animation:up .25s ease-out}
+.grab{width:40px;height:5px;border-radius:5px;background:#C3D3A0;margin:0 auto 14px}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.toast{position:absolute;top:58px;left:16px;right:16px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:16px;font-size:13px;font-weight:700;z-index:40;animation:drop .3s ease-out;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+@keyframes drop{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+.offer{background:linear-gradient(135deg,var(--amber),#C9E9B2);border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;margin-top:12px}
+.back{border:0;background:#fff;width:38px;height:38px;border-radius:12px;font-size:18px;cursor:pointer;border:1px solid var(--line)}
+textarea.input{resize:none;height:90px}
+.confetti{font-size:60px;text-align:center;animation:pop .5s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.link{color:var(--green);font-weight:700;cursor:pointer;background:none;border:0;font:inherit;font-size:13px}
+</style>
+
+<style>
+body.boards{display:block;overflow:auto;background:#D3E0A8;padding:0;height:auto}
+.bar{position:sticky;top:0;z-index:99;background:#16264A;color:#fff;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:center;font-weight:700}
+.bar button{border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;background:#A1D686;color:#16264A}
+.bar .st{font-size:13px;opacity:.8}
+.board{width:1400px;margin:0 auto 24px;position:relative;overflow:hidden;background:var(--cream);color:var(--ink)}
+.board .screen{color:var(--ink)}
+.board .phone{transform-origin:top left;box-shadow:0 40px 80px rgba(33,56,106,.25)}
+.pw{position:relative;flex:none}
+.pw.s9{width:337px;height:702px}.pw.s9 .phone{transform:scale(.9)}
+.pw.s8{width:300px;height:624px}.pw.s8 .phone{transform:scale(.8)}
+.pw.s1{width:375px;height:780px}
+.pw .phone{position:absolute;top:0;left:0}
+.row3{display:flex;justify-content:center;align-items:flex-start;gap:70px}
+.cap{text-align:center;margin-top:22px}
+.cap b{display:block;font-size:20px}
+.cap span{color:var(--muted);font-size:15px}
+.eyebrow{font-size:14px;letter-spacing:4px;text-transform:uppercase;font-weight:700;color:var(--amber)}
+.h{font-size:56px;font-weight:700;line-height:1.15}
+.p{font-size:19px;line-height:1.7;color:var(--muted)}
+.dark{background:var(--green);color:#fff}
+.dark .p{color:rgba(255,255,255,.75)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px}
+.box h3{font-size:22px;margin-bottom:10px}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px;margin:0 8px 10px 0}
+.sw{display:flex;gap:16px}
+.sw div{flex:1;border-radius:22px;height:150px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:14px}
+.arrow{font-size:44px;color:var(--amber);align-self:center;margin-top:-80px}
+.step{width:46px;height:46px;border-radius:50%;background:var(--amber);color:var(--ink);font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+</style>
+</head>
+<body class="boards">
+<div class="bar"><span>Tikka · Behance boards (1400px wide)</span><button id="dl">⬇ Download all PNGs</button><span class="st" id="st"></span></div>
+
+<!-- 1. COVER -->
+<section class="board dark" id="b-cover" style="height:1096px;padding:90px 0 0">
+  <div style="text-align:center">
+    <div class="eyebrow">Mobile app · UI/UX · Development</div>
+    <div style="font-size:110px;font-weight:700;line-height:1.1;margin-top:10px">Tikka<span style="color:var(--amber)">.</span> <span style="font-size:96px">تيكا</span></div>
+    <div class="p" style="font-size:24px;margin-top:8px">Digital loyalty cards for local shops — collect stamps, get rewards.</div>
+  </div>
+  <div class="row3" style="margin-top:60px;gap:50px">
+    <div class="pw s9" data-ph='{"screen":"app","role":"customer","tab":"cards","card":"brew","lang":"ar"}' style="margin-top:90px"></div>
+    <div class="pw s9" data-ph='{"screen":"app","role":"customer","tab":"cards","lang":"en"}'></div>
+    <div class="pw s9" data-ph='{"screen":"app","role":"business","tab":"scan","lang":"ar","sheet":"scan"}' style="margin-top:90px"></div>
+  </div>
+</section>
+
+<!-- 2. OVERVIEW -->
+<section class="board" id="b-overview" style="padding:110px 110px">
+  <div class="eyebrow">Overview</div>
+  <div class="h" style="margin:10px 0 24px">A loyalty card in every pocket.<br>No paper, no lost stamps.</div>
+  <p class="p" style="max-width:980px">Local cafés, restaurants and shops in Egypt still rely on paper stamp cards that customers lose and owners can't learn anything from. <b style="color:var(--ink)">Tikka</b> (named after the “tik” of a stamp landing on a card) replaces them with one app: customers keep all their cards in one place and show a QR code at the counter; the cashier scans it to add a stamp or redeem a reward, and the owner gets a dashboard of returning customers and can send them offers.</p>
+  <div class="grid2" style="margin-top:50px">
+    <div class="box"><h3>😕 The problem</h3><p class="p" style="font-size:17px">Paper cards get lost or forgotten · owners have no customer data · no way to bring regulars back · cashiers can stamp cards freely.</p></div>
+    <div class="box"><h3>💡 The solution</h3><p class="p" style="font-size:17px">QR member code per customer · stamps validated on the server · live dashboard of visits and rewards · push offers to the shop's own customers.</p></div>
+    <div class="box"><h3>👥 Two apps in one</h3><p class="p" style="font-size:17px"><b style="color:var(--ink)">Customer:</b> cards, QR code, nearby shops.<br><b style="color:var(--ink)">Business:</b> scanner, dashboard, offers & card settings.</p></div>
+    <div class="box"><h3>🧑‍💻 My role</h3><p class="p" style="font-size:17px">Product idea, UX flows, UI design, React Native development and database design — Arabic (RTL) and English from day one.</p></div>
+  </div>
+</section>
+
+<!-- 3. CUSTOMER -->
+<section class="board" id="b-customer" style="padding:100px 0 110px">
+  <div style="text-align:center;margin-bottom:60px"><div class="eyebrow">Customer app</div><div class="h" style="font-size:46px">All your cards, one tap away</div></div>
+  <div class="row3">
+    <div><div class="pw s9" data-ph='{"screen":"login","step":0,"lang":"en"}'></div><div class="cap"><b>Sign in with your number</b><span>Phone + SMS code, no passwords</span></div></div>
+    <div><div class="pw s9" data-ph='{"screen":"app","role":"customer","tab":"cards","lang":"en","offer":"Today only! 20% off all drinks ☕"}'></div><div class="cap"><b>My cards</b><span>Closest reward first, offers on top</span></div></div>
+    <div><div class="pw s9" data-ph='{"screen":"app","role":"customer","tab":"cards","card":"brew","lang":"en"}'></div><div class="cap"><b>Card details</b><span>Progress, reward and visit history</span></div></div>
+  </div>
+</section>
+
+<!-- 4. CUSTOMER 2 -->
+<section class="board" id="b-customer2" style="padding:100px 0 110px;background:#E4F2B0">
+  <div class="row3">
+    <div><div class="pw s9" data-ph='{"screen":"app","role":"customer","tab":"qr","lang":"en"}'></div><div class="cap"><b>My code</b><span>One QR for every shop</span></div></div>
+    <div><div class="pw s9" data-ph='{"screen":"app","role":"customer","tab":"shops","lang":"en"}'></div><div class="cap"><b>Discover shops</b><span>Filter by category, see rewards</span></div></div>
+    <div><div class="pw s9" data-ph='{"screen":"app","role":"customer","tab":"cards","card":"fresh","lang":"en"}'></div><div class="cap"><b>Reward ready 🎁</b><span>Show the code to claim it</span></div></div>
+  </div>
+</section>
+
+<!-- 5. BUSINESS -->
+<section class="board dark" id="b-business" style="padding:100px 0 110px">
+  <div style="text-align:center;margin-bottom:60px"><div class="eyebrow">Business app</div><div class="h" style="font-size:46px">Know your regulars. Bring them back.</div></div>
+  <div class="row3">
+    <div><div class="pw s9" data-ph='{"screen":"app","role":"business","tab":"scan","lang":"en","sheet":"scan"}'></div><div class="cap"><b>Scan & stamp</b><span style="color:rgba(255,255,255,.7)">Camera scanner, one tap to add a stamp</span></div></div>
+    <div><div class="pw s9" data-ph='{"screen":"app","role":"business","tab":"dashboard","lang":"en"}'></div><div class="cap"><b>Dashboard</b><span style="color:rgba(255,255,255,.7)">Customers, visits, return rate</span></div></div>
+    <div><div class="pw s9" data-ph='{"screen":"app","role":"business","tab":"offers","lang":"en"}'></div><div class="cap"><b>Offers & settings</b><span style="color:rgba(255,255,255,.7)">Push an offer, tune the card</span></div></div>
+  </div>
+</section>
+
+<!-- 6. FLOW -->
+<section class="board" id="b-flow" style="padding:100px 0 110px">
+  <div style="text-align:center;margin-bottom:60px"><div class="eyebrow">How it works</div><div class="h" style="font-size:46px">From counter to reward in seconds</div></div>
+  <div class="row3" style="gap:30px">
+    <div><div class="step">1</div><div class="pw s8" data-ph='{"screen":"app","role":"customer","tab":"qr","lang":"en"}'></div><div class="cap"><b>Customer shows QR</b></div></div>
+    <div class="arrow">→</div>
+    <div><div class="step">2</div><div class="pw s8" data-ph='{"screen":"app","role":"business","tab":"scan","lang":"en","sheet":"scan"}'></div><div class="cap"><b>Cashier adds a stamp</b></div></div>
+    <div class="arrow">→</div>
+    <div><div class="step">3</div><div class="pw s8" data-ph='{"screen":"app","role":"customer","tab":"cards","lang":"en","stamps":{"brew":7,"zaza":2,"fresh":5,"kunafa":3},"toast":"✅ Stamp added at Brew Bar (7/8)"}'></div><div class="cap"><b>Card updates instantly</b></div></div>
+  </div>
+</section>
+
+<!-- 7. BILINGUAL + DESIGN SYSTEM -->
+<section class="board" id="b-design" style="padding:100px 110px 110px;background:#E4F2B0">
+  <div style="display:flex;gap:70px;align-items:flex-start">
+    <div style="display:flex;gap:30px">
+      <div><div class="pw s8" data-ph='{"screen":"app","role":"customer","tab":"cards","card":"brew","lang":"ar"}'></div><div class="cap"><b>العربية · RTL</b></div></div>
+      <div><div class="pw s8" data-ph='{"screen":"app","role":"customer","tab":"cards","card":"brew","lang":"en"}'></div><div class="cap"><b>English · LTR</b></div></div>
+    </div>
+    <div style="flex:1">
+      <div class="eyebrow">Design system</div>
+      <div class="h" style="font-size:42px;margin:10px 0 18px">Built bilingual from day one</div>
+      <p class="p" style="font-size:17px">Every screen mirrors for Arabic. One typeface (Cairo) covers both scripts, and the palette runs from deep navy to fresh lime.</p>
+      <div class="sw" style="margin-top:30px">
+        <div style="background:#21386A;color:#fff">Navy<br>#21386A</div>
+        <div style="background:#A1D686">Green<br>#A1D686</div>
+        <div style="background:#EFFABE;border:1px solid var(--line)">Lime<br>#EFFABE</div>
+        <div style="background:#6985AC;color:#fff">Blue<br>#6985AC</div>
+      </div>
+      <div class="box" style="margin-top:24px"><div style="font-size:54px;font-weight:700;line-height:1.2">Cairo Aa · تيكا</div><div class="p" style="font-size:16px">Bold 700 for headings · Regular 400 for text</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TECH -->
+<section class="board dark" id="b-tech" style="padding:110px 110px 120px">
+  <div class="eyebrow">Under the hood</div>
+  <div class="h" style="margin:10px 0 36px">Tech stack</div>
+  <div class="grid2">
+    <div class="box" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)"><h3>📱 App</h3><p class="p" style="font-size:17px">React Native · Expo · Expo Router · TypeScript · expo-camera (QR scanning) · react-native-qrcode-svg</p></div>
+    <div class="box" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)"><h3>🗄️ Backend</h3><p class="p" style="font-size:17px">Supabase · PostgreSQL with Row Level Security · phone OTP auth · server-side functions for stamps & rewards (no faking from the app)</p></div>
+    <div class="box" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)"><h3>🌍 i18n</h3><p class="p" style="font-size:17px">Arabic + English with full RTL layout, switchable in-app</p></div>
+    <div class="box" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)"><h3>🔗 Links</h3><p class="p" style="font-size:17px">Live demo: <b style="color:#fff">tikka-demo.vercel.app</b><br>Code: <b style="color:#fff">github.com/ahmed77kook/tikka</b></p></div>
+  </div>
+  <div style="text-align:center;margin-top:80px"><div style="font-size:64px;font-weight:700">Thank you<span style="color:var(--amber)">.</span> شكراً</div><div class="p">Ahmed Elkebeer — Software Engineer</div></div>
+</section>
+
+<script>window.BOARDS=true</script>
+<script>
+const T = {
+  ar:{customerView:'العميل',businessView:'صاحب المحل',restart:'من الأول',
+    tagline:'كل كروت الولاء بتاعتك في مكان واحد',phone:'رقم الموبايل',phoneHint:'هنبعتلك كود تأكيد SMS',next:'التالي',
+    otpTitle:'اكتب كود التأكيد',otpSent:'بعتنا كود من 4 أرقام على',verify:'تأكيد',resend:'إعادة إرسال الكود',
+    whoTitle:'هتستخدم تيكا إزاي؟',asCustomer:'أنا عميل',asCustomerD:'أجمع أختام وآخد هدايا',asBusiness:'أنا صاحب محل',asBusinessD:'عايز أكافئ زباين المحل',start:'يلا نبدأ',
+    hi:'أهلاً يا أحمد 👋',myCards:'كروتي',cards:'الكروت',myQr:'كودي',shops:'المحلات',
+    of:'من',toReward:'فاضلك',stampsLeft:'ختم على',ready:'الهدية جاهزة 🎁',showQr:'ورّي الكود للكاشير',
+    qrTitle:'ورّي الكود ده للكاشير',qrSub:'عشان ياخد ختم أو يصرف هديتك',memberId:'رقم العضوية',bright:'💡 علّي إضاءة الشاشة عشان السكان يبقى أسرع',
+    reward:'الهدية',everyVisit:'ختم مع كل زيارة',history:'آخر الزيارات',
+    nearby:'محلات مشتركة قريبة منك',all:'الكل',cafe:'كافيهات',food:'أكل',sweets:'حلويات',services:'خدمات',joined:'معاك كارت',
+    scan:'سكان',dashboard:'الداشبورد',offers:'العروض',scanTitle:'اعمل سكان لكود العميل',scanSub:'وجّه الكاميرا على الـ QR اللي على موبايل العميل',simulate:'محاكاة سكان (تجربة)',
+    addStamp:'+ إضافة ختم',redeem:'صرف الهدية 🎁',cancel:'إلغاء',stampAdded:'تمت إضافة ختم لـ',redeemed:'تم صرف الهدية لـ',
+    customers:'عملاء',visitsWeek:'زيارة الأسبوع ده',rewardsGiven:'هدية اتصرفت',returnRate:'نسبة الرجوع',recent:'آخر النشاط',gotStamp:'أخد ختم',gotReward:'صرف هدية',
+    sendOffer:'ابعت عرض لعملائك',offerPh:'مثلاً: النهارده بس! خصم 20% على كل المشروبات ☕',send:'ابعت لـ',people:'عميل',sent:'اتبعت العرض لـ',
+    offerFrom:'عرض جديد من',min:'د',hr:'س',setup:'إعدادات الكارت',stampsNeeded:'عدد الأختام المطلوبة',save:'حفظ',saved:'اتحفظت الإعدادات',
+    welcomeShop:'برو بار – رشدي',cashier:'الكاشير: محمود'},
+  en:{customerView:'Customer',businessView:'Business',restart:'Restart',
+    tagline:'All your loyalty cards in one place',phone:'Mobile number',phoneHint:"We'll text you a verification code",next:'Next',
+    otpTitle:'Enter the code',otpSent:'We sent a 4-digit code to',verify:'Verify',resend:'Resend code',
+    whoTitle:'How will you use Tikka?',asCustomer:"I'm a customer",asCustomerD:'Collect stamps, get rewards',asBusiness:'I own a business',asBusinessD:'Reward my regular customers',start:"Let's go",
+    hi:'Hi Ahmed 👋',myCards:'My cards',cards:'Cards',myQr:'My code',shops:'Shops',
+    of:'of',toReward:'',stampsLeft:'more to',ready:'Reward ready 🎁',showQr:'Show code to cashier',
+    qrTitle:'Show this to the cashier',qrSub:'To collect a stamp or redeem a reward',memberId:'Member ID',bright:'💡 Turn up your brightness for a faster scan',
+    reward:'Reward',everyVisit:'1 stamp per visit',history:'Recent visits',
+    nearby:'Participating shops near you',all:'All',cafe:'Cafés',food:'Food',sweets:'Sweets',services:'Services',joined:'Card active',
+    scan:'Scan',dashboard:'Dashboard',offers:'Offers',scanTitle:"Scan the customer's code",scanSub:"Point the camera at the QR on the customer's phone",simulate:'Simulate a scan (demo)',
+    addStamp:'+ Add stamp',redeem:'Redeem reward 🎁',cancel:'Cancel',stampAdded:'Stamp added for',redeemed:'Reward redeemed for',
+    customers:'Customers',visitsWeek:'Visits this week',rewardsGiven:'Rewards given',returnRate:'Return rate',recent:'Recent activity',gotStamp:'got a stamp',gotReward:'redeemed a reward',
+    sendOffer:'Send an offer to your customers',offerPh:'e.g. Today only! 20% off all drinks ☕',send:'Send to',people:'customers',sent:'Offer sent to',
+    offerFrom:'New offer from',min:'m',hr:'h',setup:'Card settings',stampsNeeded:'Stamps needed',save:'Save',saved:'Settings saved',
+    welcomeShop:'Brew Bar – Roushdy',cashier:'Cashier: Mahmoud'}
+};
+const SHOPS=[
+  {id:'brew',name:{en:'Brew Bar',ar:'برو بار'},cat:'cafe',ic:'☕',color:'#21386A',area:{en:'Roushdy',ar:'رشدي'},goal:8,reward:{en:'Free latte',ar:'لاتيه مجاني'}},
+  {id:'zaza',name:{en:'Zaza Burger',ar:'زازا برجر'},cat:'food',ic:'🍔',color:'#6985AC',area:{en:'Smouha',ar:'سموحة'},goal:6,reward:{en:'Free classic burger',ar:'برجر كلاسيك مجاني'}},
+  {id:'fresh',name:{en:'Fresh Juice',ar:'فريش جوس'},cat:'cafe',ic:'🥤',color:'#5C9A40',area:{en:'Stanley',ar:'ستانلي'},goal:5,reward:{en:'Free large juice',ar:'عصير كبير مجاني'}},
+  {id:'kunafa',name:{en:'Kunafa House',ar:'بيت الكنافة'},cat:'sweets',ic:'🍮',color:'#34558A',area:{en:'Sidi Gaber',ar:'سيدي جابر'},goal:10,reward:{en:'Free kunafa box',ar:'علبة كنافة مجانية'}},
+  {id:'wash',name:{en:'Sparkle Car Wash',ar:'سباركل لغسيل العربيات'},cat:'services',ic:'🚗',color:'#4E7E3A',area:{en:'Miami',ar:'ميامي'},goal:5,reward:{en:'Free full wash',ar:'غسلة كاملة مجانية'}},
+  {id:'pizza',name:{en:'Forno Pizza',ar:'فورنو بيتزا'},cat:'food',ic:'🍕',color:'#2A4A7F',area:{en:'Gleem',ar:'جليم'},goal:7,reward:{en:'Free medium pizza',ar:'بيتزا وسط مجانية'}}
+];
+const CUSTOMERS=[{n:{en:'Ahmed E.',ar:'أحمد ك.'},me:true},{n:{en:'Mariam S.',ar:'مريم س.'}},{n:{en:'Omar H.',ar:'عمر ح.'}},{n:{en:'Nour A.',ar:'نور ع.'}}];
+
+const init=()=>({lang:S?.lang||'ar',role:'customer',screen:'login',step:0,tab:'cards',card:null,filter:'all',
+  stamps:{brew:6,zaza:2,fresh:5,kunafa:3},sheet:null,toast:null,offer:null,
+  stats:{customers:248,visits:132,rewards:19},activity:[{who:1,type:'stamp',t:4},{who:2,type:'reward',t:18},{who:3,type:'stamp',t:42},{who:1,type:'stamp',t:95}],
+  goal:8,sel:'customer'});
+let S=null; S=init();
+const t=k=>T[S.lang][k]; const L=o=>o[S.lang]; const shop=id=>SHOPS.find(s=>s.id===id);
+const $=id=>document.getElementById(id);
+
+function toast(msg){S.toast=msg;render();clearTimeout(window._tt);window._tt=setTimeout(()=>{S.toast=null;render()},2200)}
+function go(patch){Object.assign(S,patch);render()}
+
+function status(){return `<div class="notch"></div><div class="status"><span>9:41</span><span>📶 🔋</span></div>`}
+
+/* ---------- LOGIN ---------- */
+function login(){
+  if(S.step===0) return `<div class="body">
+    <div class="hero"><div class="brand">${S.lang==='ar'?'تيكا<span>.</span>':'Tikka<span>.</span>'}</div><div style="opacity:.85;margin-top:6px">${t('tagline')}</div>
+      <div style="font-size:54px;margin-top:18px">☕🎁🍔</div></div>
+    <div style="margin-top:26px"><label class="sub" style="font-weight:700">${t('phone')}</label>
+      <div class="row" style="margin-top:8px;direction:ltr"><div class="input" style="width:88px;text-align:center">🇪🇬 +20</div>
+      <input class="input" id="ph" inputmode="tel" value="1001234567" maxlength="10"></div>
+      <div class="sub" style="margin-top:8px">${t('phoneHint')}</div></div>
+    <button class="btn" style="margin-top:26px" onclick="go({step:1})">${t('next')}</button></div>`;
+  if(S.step===1) return `<div class="body"><button class="back" onclick="go({step:0})">${S.lang==='ar'?'→':'←'}</button>
+    <h1 style="margin-top:20px">${t('otpTitle')}</h1><div class="sub" style="margin-top:6px">${t('otpSent')} <b dir="ltr">+20 100 123 4567</b></div>
+    <div class="otp" style="margin-top:28px">${[1,2,3,4].map((v,i)=>`<input maxlength="1" value="${'4821'[i]}">`).join('')}</div>
+    <button class="btn" style="margin-top:30px" onclick="go({step:2})">${t('verify')}</button>
+    <div style="text-align:center;margin-top:14px"><button class="link">${t('resend')} (0:42)</button></div></div>`;
+  return `<div class="body"><h1 style="margin-top:20px;margin-bottom:20px">${t('whoTitle')}</h1>
+    ${['customer','business'].map(r=>`<div class="role ${S.sel===r?'on':''}" onclick="go({sel:'${r}'})"><div class="logo">${r==='customer'?'🙋‍♂️':'🏪'}</div>
+      <div><div style="font-weight:700">${t(r==='customer'?'asCustomer':'asBusiness')}</div><div class="sub">${t(r==='customer'?'asCustomerD':'asBusinessD')}</div></div></div>`).join('')}
+    <button class="btn" style="margin-top:14px" onclick="go({screen:'app',role:S.sel,tab:S.sel==='customer'?'cards':'scan'})">${t('start')}</button></div>`;
+}
+
+/* ---------- CUSTOMER ---------- */
+function loyaltyCard(id){
+  const s=shop(id),n=S.stamps[id],ready=n>=s.goal;
+  return `<div class="loyalty" style="background:${s.color}" onclick="go({card:'${id}'})">
+    <div class="row between"><div class="row"><div class="logo">${s.ic}</div><div><div style="font-weight:700;font-size:16px">${L(s.name)}</div><div style="font-size:12px;opacity:.8">📍 ${L(s.area)}</div></div></div>
+    <span class="pill ${ready?'ready':''}">${ready?t('ready'):`${n} ${t('of')} ${s.goal}`}</span></div>
+    <div class="dots">${Array.from({length:s.goal},(_,i)=>`<span class="dot ${i<n?'f':''}"></span>`).join('')}</div>
+    <div style="font-size:12px;margin-top:10px;opacity:.9">🎁 ${ready?L(s.reward):(S.lang==='ar'?`فاضلك ${s.goal-n} ${s.goal-n===1?'ختم':'أختام'} على ${L(s.reward)}`:`${s.goal-n} more to ${L(s.reward).toLowerCase()}`)}</div></div>`;
+}
+function cards(){
+  if(S.card) return cardDetail();
+  const ids=Object.keys(S.stamps).sort((a,b)=>(S.stamps[b]/shop(b).goal)-(S.stamps[a]/shop(a).goal));
+  return `<div class="row between" style="margin-top:6px"><div><div class="sub">${t('hi')}</div><h1>${t('myCards')}</h1></div><div class="av" style="width:44px;height:44px">${L(CUSTOMERS[0].n)[0]}</div></div>
+    ${S.offer?`<div class="offer"><div style="font-size:26px">📣</div><div><div style="font-size:12px;font-weight:700">${t('offerFrom')} ${L(shop('brew').name)}</div><div style="font-size:13px">${S.offer}</div></div></div>`:''}
+    <div style="margin-top:16px">${ids.map(loyaltyCard).join('')}</div>`;
+}
+function cardDetail(){
+  const s=shop(S.card),n=S.stamps[S.card],ready=n>=s.goal;
+  return `<div class="row between" style="margin-top:4px"><button class="back" onclick="go({card:null})">${S.lang==='ar'?'→':'←'}</button><div style="font-weight:700">${L(s.name)}</div><div style="width:38px"></div></div>
+    <div class="loyalty" style="background:${s.color};margin-top:14px;cursor:default"><div class="row"><div class="logo">${s.ic}</div><div><div style="font-weight:700;font-size:18px">${L(s.name)}</div><div style="font-size:12px;opacity:.8">📍 ${L(s.area)} · ${t('everyVisit')}</div></div></div>
+      <div class="bar"><i style="width:${Math.min(100,n/s.goal*100)}%"></i></div><div style="font-size:13px;margin-top:8px;font-weight:700">${n} / ${s.goal}</div></div>
+    <div class="stampgrid">${Array.from({length:s.goal},(_,i)=>i===s.goal-1&&i>=n?`<div class="stamp gift">🎁</div>`:`<div class="stamp ${i<n?'f':''}" style="${i<n?`background:${s.color}`:''}">${i<n?'✓':''}</div>`).join('')}</div>
+    <div class="card row"><div style="font-size:28px">🎁</div><div><div class="sub" style="font-weight:700">${t('reward')}</div><div style="font-weight:700">${L(s.reward)}</div></div></div>
+    <button class="btn ${ready?'amber':''}" style="margin-top:14px" onclick="go({card:null,tab:'qr'})">${ready?t('ready')+' — '+t('showQr'):t('showQr')}</button>
+    <h2>${t('history')}</h2><div class="card">${Array.from({length:Math.min(n,3)},(_,i)=>`<div class="act"><div class="av">✓</div><div style="flex:1">+1 ${S.lang==='ar'?'ختم':'stamp'}</div><div class="sub">${[2,6,11][i]} ${S.lang==='ar'?'يوم':'d ago'}</div></div>`).join('')||'<div class="sub">—</div>'}</div>`;
+}
+function qr(){
+  let img='';try{const q=qrcode(0,'M');q.addData('TIKKA:T:'+Math.random().toString(16).slice(2,18));q.make();img=q.createDataURL(8,0)}catch(e){}
+  return `<div style="text-align:center;margin-top:16px"><h1>${t('qrTitle')}</h1><div class="sub" style="margin-top:4px">${t('qrSub')}</div></div>
+    <div class="qrbox">${img?`<img src="${img}" alt="QR">`:'<div style="width:200px;height:200px;background:#eee"></div>'}
+      <div class="sub" style="font-weight:700">${t('memberId')}</div><div style="font-weight:700;letter-spacing:3px;direction:ltr">7F3K-92QX</div><div class="sub" style="font-weight:700;color:var(--green)">🔒 ${S.lang==='ar'?'الكود بيتغيّر كل دقيقة':'Code refreshes every minute'}</div></div>
+    <div class="card sub" style="text-align:center">${t('bright')}</div>`;
+}
+function shops(){
+  const cats=['all','cafe','food','sweets','services'];
+  const list=SHOPS.filter(s=>S.filter==='all'||s.cat===S.filter);
+  return `<h1 style="margin-top:6px">${t('shops')}</h1><div class="sub">${t('nearby')}</div>
+    <div class="chips" style="margin:14px 0">${cats.map(c=>`<button class="chip ${S.filter===c?'on':''}" onclick="go({filter:'${c}'})">${t(c)}</button>`).join('')}</div>
+    ${list.map(s=>`<div class="shop"><div class="logo">${s.ic}</div><div style="flex:1"><div style="font-weight:700">${L(s.name)}</div><div class="sub">📍 ${L(s.area)} · 🎁 ${L(s.reward)}</div></div>
+      ${S.stamps[s.id]!=null?`<span class="pill" style="background:#E2F2D4;color:var(--green)">✓ ${t('joined')}</span>`:`<span class="sub" style="font-weight:700">${s.goal} ${S.lang==='ar'?'أختام':'stamps'}</span>`}</div>`).join('')}`;
+}
+
+/* ---------- BUSINESS ---------- */
+function scan(){
+  return `<div class="row between" style="margin-top:6px"><div><div class="sub">${t('cashier')}</div><h1>${t('scanTitle')}</h1></div></div>
+    <div class="cam"><div class="frame"><i></i><i></i><i></i><i></i><div class="scanline"></div></div></div>
+    <div class="sub" style="text-align:center;margin-top:12px">${t('scanSub')}</div>
+    <button class="btn amber" style="margin-top:16px" onclick="go({sheet:'scan'})">📷 ${t('simulate')}</button>`;
+}
+function scanSheet(){
+  const s=shop('brew'),n=S.stamps.brew,ready=n>=s.goal,name=L(CUSTOMERS[0].n);
+  return `<div class="sheet-bg" onclick="if(event.target===this)go({sheet:null})"><div class="sheet"><div class="grab"></div>
+    <div class="row"><div class="av" style="width:52px;height:52px;font-size:18px">${L(CUSTOMERS[0].n)[0]}</div><div style="flex:1"><div style="font-weight:700;font-size:18px">${name}</div><div class="sub" dir="ltr" style="text-align:start">ID 7F3K-92QX</div></div>
+    <span class="pill ${ready?'ready':''}" style="${ready?'':'background:#E2F2D4;color:var(--green)'}">${n} / ${s.goal}</span></div>
+    <div class="stampgrid" style="grid-template-columns:repeat(8,1fr);gap:6px">${Array.from({length:s.goal},(_,i)=>`<div class="stamp ${i<n?'f':''}" style="font-size:12px;${i<n?`background:${s.color}`:''}">${i<n?'✓':''}</div>`).join('')}</div>
+    ${ready?`<button class="btn amber" onclick="redeem()">${t('redeem')}</button>`:`<button class="btn" onclick="addStamp()">${t('addStamp')}</button>`}
+    <button class="btn ghost" style="margin-top:10px" onclick="go({sheet:null})">${t('cancel')}</button></div></div>`;
+}
+function addStamp(){S.stamps.brew++;S.stats.visits++;S.activity.unshift({who:0,type:'stamp',t:0});S.sheet=null;toast(`✅ ${t('stampAdded')} ${L(CUSTOMERS[0].n)} (${S.stamps.brew}/${shop('brew').goal})`)}
+function redeem(){S.stamps.brew=0;S.stats.rewards++;S.activity.unshift({who:0,type:'reward',t:0});S.sheet=null;toast(`🎁 ${t('redeemed')} ${L(CUSTOMERS[0].n)}`)}
+function ago(m){return m===0?(S.lang==='ar'?'دلوقتي':'now'):m<60?`${m}${t('min')}`:`${Math.floor(m/60)}${t('hr')}`}
+function dashboard(){
+  const st=S.stats;
+  return `<div style="margin-top:6px"><div class="sub">${t('welcomeShop')}</div><h1>${t('dashboard')}</h1></div>
+    <div class="stats" style="margin-top:14px">
+      <div class="card stat"><div class="n">${st.customers}</div><div class="l">${t('customers')}</div><div class="d">▲ 12%</div></div>
+      <div class="card stat"><div class="n">${st.visits}</div><div class="l">${t('visitsWeek')}</div><div class="d">▲ 8%</div></div>
+      <div class="card stat"><div class="n">${st.rewards}</div><div class="l">${t('rewardsGiven')}</div><div class="d">▲ 3</div></div>
+      <div class="card stat"><div class="n">64%</div><div class="l">${t('returnRate')}</div><div class="d">▲ 5%</div></div></div>
+    <h2>${t('recent')}</h2><div class="card">${S.activity.slice(0,5).map(a=>{const c=CUSTOMERS[a.who];return `<div class="act"><div class="av">${L(c.n)[0]}</div><div style="flex:1"><b>${L(c.n)}</b> ${t(a.type==='stamp'?'gotStamp':'gotReward')} ${a.type==='stamp'?'☕':'🎁'}</div><div class="sub">${ago(a.t)}</div></div>`}).join('')}</div>`;
+}
+function offers(){
+  return `<h1 style="margin-top:6px">${t('offers')}</h1>
+    <div class="card" style="margin-top:14px"><div style="font-weight:700;margin-bottom:10px">📣 ${t('sendOffer')}</div>
+      <textarea class="input" id="offerTxt" placeholder="${t('offerPh')}"></textarea>
+      <button class="btn" style="margin-top:10px" onclick="sendOffer()">${t('send')} ${S.stats.customers} ${t('people')}</button></div>
+    <div class="card" style="margin-top:12px"><div style="font-weight:700;margin-bottom:10px">⚙️ ${t('setup')}</div>
+      <div class="row between"><span class="sub" style="font-weight:700">${t('stampsNeeded')}</span>
+        <div class="row" style="direction:ltr"><button class="back" onclick="go({goal:Math.max(3,S.goal-1)})">−</button><b style="width:28px;text-align:center">${S.goal}</b><button class="back" onclick="go({goal:Math.min(12,S.goal+1)})">+</button></div></div>
+      <div class="row between" style="margin-top:10px"><span class="sub" style="font-weight:700">${t('reward')}</span><b>${L(shop('brew').reward)}</b></div>
+      <button class="btn ghost" style="margin-top:12px" onclick="shop('brew').goal=S.goal;toast('✅ ${t('saved')}')">${t('save')}</button></div>`;
+}
+function sendOffer(){const v=($('offerTxt').value||t('offerPh').replace(/^[^:：]*[:：]\s*/,'')).trim();S.offer=v;toast(`📣 ${t('sent')} ${S.stats.customers} ${t('people')}`)}
+
+/* ---------- RENDER ---------- */
+function render(scr){scr=scr||$('screen');
+  document.documentElement.lang=S.lang;
+  scr.dir=S.lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
+  document.querySelectorAll('#roleSeg button').forEach(b=>b.classList.toggle('on',S.screen==='app'&&b.dataset.r===S.role));
+  let html=status();
+  if(S.screen==='login'){html+=login()}
+  else{
+    const tabs=S.role==='customer'?[['cards','🎴'],['qr','🔳'],['shops','🏪']]:[['scan','📷'],['dashboard','📊'],['offers','📣']];
+    const views={cards,qr,shops,scan,dashboard,offers};
+    html+=`<div class="body">${views[S.tab]()}</div><div class="tabs">${tabs.map(([k,ic])=>`<button class="tab ${S.tab===k?'on':''}" onclick="go({tab:'${k}',card:null})"><span class="ic">${ic}</span>${t(k==='cards'?'cards':k==='qr'?'myQr':k)}</button>`).join('')}</div>`;
+    if(S.sheet==='scan')html+=scanSheet();
+  }
+  if(S.toast)html+=`<div class="toast">${S.toast}</div>`;
+  const y=scr.querySelector('.body')?.scrollTop||0;
+  scr.innerHTML=html;
+  const b=scr.querySelector('.body'); if(b&&window._keep)b.scrollTop=y; window._keep=false;
+}
+document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{window._keep=true;go({lang:b.dataset.l})});
+document.querySelectorAll('#roleSeg button').forEach(b=>b.onclick=()=>go({screen:'app',role:b.dataset.r,tab:b.dataset.r==='customer'?'cards':'scan',card:null,sheet:null}));
+if($('restart'))$('restart').onclick=()=>{S=init();render()};
+function fit(){const st=document.querySelector('.stage'),p=$('phone');const k=Math.min(1,st.clientHeight/780,st.clientWidth/375);p.style.transform=`scale(${k})`;p.style.margin=`${(780*k-780)/2}px ${(375*k-375)/2}px`}
+if(!window.BOARDS){window.addEventListener('resize',fit);render();fit();}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script>
+document.querySelectorAll('[data-ph]').forEach(w=>{
+  const cfg=JSON.parse(w.dataset.ph);
+  S=Object.assign(init(),cfg);
+  w.innerHTML='<div class="phone"><div class="screen"></div></div>';
+  render(w.querySelector('.screen'));
+});
+document.getElementById('dl').onclick=async()=>{
+  const st=document.getElementById('st');
+  await document.fonts.ready;
+  st.textContent='Embedding fonts…';
+  let fontEmbedCSS='';
+  for(const l of document.querySelectorAll('link[rel=stylesheet]')){
+    let css=await (await fetch(l.href)).text();
+    const urls=[...new Set([...css.matchAll(/url\(([^)]+)\)/g)].map(m=>m[1].replace(/["']/g,'')))];
+    for(const u of urls){
+      const b=await (await fetch(new URL(u,l.href).href)).blob();
+      const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+      css=css.split(u).join(d);
+    }
+    fontEmbedCSS+=css;
+  }
+  const boards=[...document.querySelectorAll('.board')];
+  for(let i=0;i<boards.length;i++){
+    st.textContent=`Rendering ${i+1}/${boards.length}…`;
+    const url=await htmlToImage.toPng(boards[i],{pixelRatio:2,fontEmbedCSS});
+    const a=document.createElement('a');a.href=url;a.download=`tikka-behance-${String(i+1).padStart(2,'0')}-${boards[i].id.slice(2)}.png`;a.click();
+    await new Promise(r=>setTimeout(r,600));
+  }
+  st.textContent='Done ✓ check your Downloads folder';
+};
+</script>
+</body>
+</html>
