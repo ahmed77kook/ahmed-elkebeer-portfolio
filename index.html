@@ -3,7 +3,7 @@
 <title>Ahmed Elkebeer, Software Engineer</title>
 <meta name="description" content="Ahmed Elkebeer, software engineer in Alexandria building full-stack stores, brand websites and apps.">
 <link rel="canonical" href="https://ahmed-elkebeer.vercel.app/">
-<meta property="og:title" content="Ahmed Elkebeer, Software Engineer"><meta property="og:description" content="Stores, brand websites and apps, designed and coded from Alexandria."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmed-elkebeer.vercel.app/"><meta property="og:image" content="https://ahmed-elkebeer.vercel.app/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Ahmed Elkebeer, Software Engineer"><meta property="og:description" content="Stores, brand websites and apps, designed and coded from Alexandria."><meta property="og:type" content="website"><meta property="og:url" content="https://ahmed-elkebeer.vercel.app/"><meta property="og:image" content="https://ahmed-elkebeer.vercel.app/img/share-2.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc61a'/%3E%3Cpath d='M8 6l18 8-7.500 2.200L15 24z' fill='%230c0c0c'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Alexandria;src:url(font/latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -27,7 +27,7 @@ section{padding-block:clamp(72px,11vw,150px)}
 </head><body id="top">
 <style>
 nav{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:2px solid var(--ink)}
-nav .w{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);height:62px}
+nav .w{max-width:1900px;padding-inline:max(20px,3%);display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);height:62px}
 nav a{text-decoration:none;font-weight:500;font-size:15px;padding-block:12px}nav a:first-child{font-weight:800;margin-inline-end:auto;white-space:nowrap}nav a:hover{text-decoration:underline;text-underline-offset:5px}
 #crew{display:flex}#crew button{all:unset;cursor:pointer;padding:10px 0}#crew button:focus-visible i{outline:3px solid var(--ink)}#crew i{display:block;width:26px;height:26px;border:2px solid var(--bg);border-radius:50%;margin-inline-start:-7px;background:var(--c);transition:translate .25s cubic-bezier(.3,1.8,.5,1)}#crew i.on{translate:0 -7px}
 @media(max-width:700px){nav .o{display:none}#crew i{width:22px;height:22px}}
@@ -35,28 +35,27 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding-block:12px}nav
 <nav><div class="w"><a href="#top">Ahmed Elkebeer</a><a class="o" href="#about">About</a><a href="#work">Work</a><a class="o" href="#stack">Stack</a><a href="#contact">Contact</a><div id="crew" role="group" aria-label="Page colour"></div></div></nav>
 <style>
 @property --paint{syntax:"<color>";inherits:true;initial-value:#fff}
-#hero{--paint:#fff;--bg:var(--paint);--ink:#0c0c0c;--dim:#2b2b2b;color:var(--ink);background:var(--paint);position:relative;transition:--paint .25s;--u:min(1vw,1.72svh);padding:0;border-bottom:2px solid var(--ink);overflow:clip}
+#hero{--paint:#fff;--bg:var(--paint);--ink:#0c0c0c;--dim:#2b2b2b;color:var(--ink);background:var(--paint);position:relative;transition:--paint .25s;--u:min(1vw,1.72svh,18px);padding:0;border-bottom:2px solid var(--ink);overflow:clip}
 #pour{position:absolute;inset:0;z-index:0}
-.stage{position:relative;height:calc(var(--u)*51);max-width:1500px;margin:auto}
+.stage{position:relative;height:calc(var(--u)*51);max-width:1900px;margin:auto}
 h1{font-weight:900;letter-spacing:-.05em;line-height:.8}
-.l1,.l2{position:absolute;left:0;right:0;display:flex;justify-content:center;white-space:nowrap}
-.l1{top:calc(var(--u)*2.6);font-size:calc(var(--u)*23);z-index:1}
-.l2{top:calc(var(--u)*25.4);font-size:calc(var(--u)*15.4);z-index:3}
-h1 .g{text-align:center}.l2 .g{-webkit-text-stroke:calc(var(--u)*1.1) var(--bg);paint-order:stroke fill}
-#me{position:absolute;pointer-events:none;z-index:2;bottom:0;left:50%;height:calc(var(--u)*43);aspect-ratio:440/535;margin-left:calc(var(--u)*-17.7)}
+.l1,.l2{display:flex;white-space:nowrap}h1 .g{text-align:center}
+h1{position:absolute;z-index:1;left:3%;top:calc(var(--u)*5.5);font-size:calc(var(--u)*11.3)}.l2{margin-top:.09em}
+#me{position:absolute;pointer-events:none;z-index:2;bottom:0;right:2.5%;height:calc(var(--u)*47.5);aspect-ratio:440/535}
 #me img{position:absolute;inset:0;height:100%}#me .raw{display:none}
-.side{position:absolute;z-index:4;bottom:calc(var(--u)*2.4);width:min(29%,330px)}
-.side.a{left:max(20px,3%)}.side.b{right:max(20px,3%);bottom:76px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:end}
-.side.a b{display:block;font-size:19px;line-height:1.3;margin-bottom:4px}.side p{line-height:1.5}
+.side{position:absolute;z-index:3;left:3%}.side p{line-height:1.5}
+.side.a{top:calc(var(--u)*27);width:min(42%,440px);font-size:17px}.side.a b{display:block;font-size:24px;line-height:1.3;margin-bottom:6px}
+.side.b{bottom:calc(var(--u)*4)}.row{display:flex;flex-wrap:wrap;gap:12px}.side.b .hint{margin-top:14px}
+.row .btn:not(.k){box-shadow:none;background:none}.row .btn:not(.k):hover{translate:0;background:#0c0c0c;color:#fff}html:not(.js) .bk{display:none}
 .hint{color:var(--dim);font-size:14px}.touch{display:none}@media(pointer:coarse){.touch{display:inline}.mouse{display:none}}
-@media(max-width:820px){#hero{--u:1vw}.stage{height:auto;padding-top:116vw}.l1{top:5vw;font-size:23.5vw}.l2{top:78vw;font-size:16vw}
-#me{top:15vw;bottom:auto;height:101vw;margin-left:-41.5vw}.side.a,.side.b{position:relative;inset:auto;gap:14px;width:auto;padding:22px 20px 0;align-items:flex-start;text-align:start}.side.a{border-top:2px solid var(--ink)}.side.b{padding-bottom:28px}.hint{max-width:48vw}}
+@media(max-width:820px){#hero{--u:1vw}.stage{height:auto;padding:7vw 5% 0}h1,.side.a,.side.b{position:relative;inset:auto;width:auto}h1{font-size:16.9vw;margin-left:-.02em}
+.side.a{margin-top:20px;font-size:16px}.side.a b{font-size:20px}.side.b{margin-top:18px}#me{position:relative;inset:auto;height:auto;width:98%;margin:14px 0 0 2%}}
 </style>
 <header id="hero"><div id="pour"></div><div class="stage">
 <h1 aria-label="Ahmed Elkebeer"><span class="l1" aria-hidden="true"></span><span class="l2" aria-hidden="true"></span></h1>
-<div id="me"><img class="raw" src="img/photo.webp" alt=""><img class="cut" src="img/cutout.webp" alt="Ahmed Elkebeer in a black suit and open white shirt, looking to the side"></div>
 <div class="side a"><p class="ho"><b>Software engineer</b>I design and code stores, brand websites and apps. Based in Alexandria, working anywhere.</p></div>
-<div class="side b"><a class="btn k ho" href="#work">See the work</a><p class="hint ho"><span class="mouse">Drag a letter. Pick a colour up top.</span><span class="touch">Tap a letter. Pick a colour up top.</span></p></div>
+<div class="side b"><div class="row"><a class="btn k ho" href="#work">See the work</a><button class="btn bk ho">Break the page</button></div><p class="hint ho"><span class="mouse">Drag a letter. Pick a colour up top.</span><span class="touch">Tap a letter. Pick a colour up top.</span></p></div>
+<div id="me"><img class="raw" src="img/photo.webp" alt=""><img class="cut" src="img/cutout.webp" alt="Ahmed Elkebeer in a black suit and open white shirt, looking to the side"></div>
 </div></header>
 <style>
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(24px,5vw,80px);align-items:start}
@@ -106,7 +105,7 @@ footer{padding-block:44px 96px;color:#b5b5b5;font-size:14px}
 <ul class="ct"><li data-b="drop"><span>Email</span><a href="mailto:ahmedelkebeer717@gmail.com">ahmedelkebeer717@gmail.com</a><button data-c="ahmedelkebeer717@gmail.com">Copy</button></li><li data-b="drop"><span>WhatsApp</span><a href="https://wa.me/201001003460">+20 100 100 3460</a><button data-c="+201001003460">Copy</button></li><li data-b="drop"><span>GitHub</span><a href="https://github.com/ahmed77kook">ahmed77kook</a><button data-c="https://github.com/ahmed77kook">Copy</button></li></ul>
 <footer>© 2026 Ahmed Elkebeer</footer></div></section>
 <style>
-#brk{position:fixed;z-index:61;right:16px;bottom:16px;display:none;background:#fff;color:#000;border-color:#000;box-shadow:4px 4px 0 #000;outline:1px solid #fff}.js #brk{display:inline-flex}@media(max-width:700px){#brk{min-height:44px;padding:0 14px;font-size:14px;right:12px;bottom:12px}}#brk:disabled{opacity:.6}
+#brk{position:fixed;z-index:61;right:16px;bottom:16px;display:none;background:#fff;color:#000;border-color:#000;box-shadow:4px 4px 0 #000;outline:1px solid #fff}.js #brk{display:inline-flex}@media(max-width:700px){#brk{min-height:44px;padding:0 14px;font-size:14px;right:12px;bottom:12px}}#brk{transition:opacity .25s,visibility .25s}#brk.off{opacity:0;visibility:hidden}.btn:disabled{opacity:.6}
 #fx{position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:50}
 .cur{position:absolute;left:0;top:0;will-change:transform;transition:opacity .3s;color:var(--c)}
 .cur svg{display:block;width:22px;height:24px;overflow:visible}.cur.dn svg{scale:.84;transform-origin:0 0}
@@ -119,7 +118,7 @@ footer{padding-block:44px 96px;color:#b5b5b5;font-size:14px}
 #scan{position:absolute;left:-4%;right:-4%;height:3px;background:#12b886;z-index:3}
 #you{position:fixed;left:0;top:0;z-index:62;--c:#0c0c0c;--k:#fff;pointer-events:none;outline:1px solid #fff;display:none}
 </style>
-<button id="brk" class="btn">Break the page</button><div id="fx" aria-hidden="true"></div><div id="you" aria-hidden="true">You</div>
+<button id="brk" class="btn off">Break the page</button><div id="fx" aria-hidden="true"></div><div id="you" aria-hidden="true">You</div>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -238,16 +237,16 @@ $$('.g').forEach(el=>{
 if(matchMedia('(pointer:fine)').matches){const y=$('#you');addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;y.style.display='block';y.style.transform=`translate(${Math.min(e.clientX+15,W()-48)}px,${e.clientY+20}px)`});document.documentElement.addEventListener('pointerleave',()=>y.style.display='none')}
 
 /* ---------- break the page ---------- */
-const brk=$('#brk');
-brk.onclick=async()=>{
- if(!ready)return;brk.disabled=true;const H=innerHeight,all=$$('h1 .g,#me,.ho,[data-b].ok').filter(e=>{const b=e.getBoundingClientRect();if(e._l||b.bottom<70||b.top>H||!b.width)return 0;const t=document.elementFromPoint(Math.min(W()-2,Math.max(1,b.x+b.width/2)),Math.min(H-2,Math.max(66,b.y+b.height/2)));return e.closest('header')||!t||t===brk||t.closest('section,article')===e.closest('section,article')});
+const brk=$('#brk'),bk=$('.bk'),where=()=>brk.classList.toggle('off',scrollY<H0.offsetHeight*.6);addEventListener('scroll',where,{passive:true});where();
+bk.onclick=brk.onclick=async()=>{
+ if(!ready)return;brk.disabled=bk.disabled=true;const H=innerHeight,all=$$('h1 .g,#me,.ho,[data-b].ok').filter(e=>{const b=e.getBoundingClientRect();if(e._l||b.bottom<70||b.top>H||!b.width)return 0;const t=document.elementFromPoint(Math.min(W()-2,Math.max(1,b.x+b.width/2)),Math.min(H-2,Math.max(66,b.y+b.height/2)));return e.closest('header')||!t||t===brk||t.closest('section,article')===e.closest('section,article')});
  const ps=all.slice(0,34).map(el=>{el._l=1;const b=el.getBoundingClientRect();return{el,x:0,y:0,r:0,vx:rnd(-190,190),vy:rnd(-620,-120),vr:rnd(-130,130),f:Math.max(0,Math.min(H,(el.closest("section,article,header")||document.body).getBoundingClientRect().bottom)-b.bottom)+Math.min(b.height*.25,60)-rnd(4,40),b:0}});
  let p=0;const big=ps.map(a=>a.el.offsetWidth>420?.25:1);
  await tween(1500,(t)=>{const now=t*1.5,dt=Math.min(.04,now-p);p=now;ps.forEach((a,i)=>{a.vy+=2600*dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.r+=a.vr*big[i]*dt;if(a.y>a.f){a.y=a.f;a.vy*=-.34;a.vx*=.55;a.vr*=.35}put(a.el,a.x,a.y,a.r)})},t=>t);
  const c0=take(4);if(c0){c0.go([W()*.35,scrollY+H*.4]);await c0.say('يا جماعة حد يلم ده',1100);c0.free()}
  const jobs=ps.map(a=>a.el);await Promise.all([...Array(W()<700?6:10)].map(async(_,i)=>{await wait(i*70);const c=take(i%5);if(!c)return;while(jobs.length){const el=jobs.shift();await carry(c,el,0,0,460);el._l=0}c.free()}));
  jobs.forEach(el=>{put(el,0,0);el._l=0});
- const c=take(4);if(c){await c.go([W()*.4,scrollY+H*.45]);await c.say('اتظبطت، ولا كأن حاجة حصلت',1700);c.free()}brk.disabled=false};
+ const c=take(4);if(c){await c.go([W()*.4,scrollY+H*.45]);await c.say('اتظبطت، ولا كأن حاجة حصلت',1700);c.free()}brk.disabled=bk.disabled=false};
 
 /* ---------- quiet moments: someone measures something ---------- */
 setInterval(async()=>{if(!ready||document.hidden||pool.some(p=>p.busy))return;const v=$$('h1 .g,.chips .ok,h2.ok,h3.ok,.btn.ok').filter(e=>{const b=e.getBoundingClientRect();const t=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return b.top>80&&b.bottom<innerHeight-60&&(e===t||e.contains(t))});if(!v.length)return;const c=take(4),el=pick(v),b=box(el);if(!c)return;await c.go([b.x+b.w,b.y+b.h]);const s=sel(c);s.set(b.x,b.y,b.w,b.h);await wait(900);s.end();c.free()},5200);
